@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psicologia Social para Isa</title>
+  <meta name="description" content="Um guia interativo de Psicologia Social">
+  <meta name="theme-color" content="#0a0a1a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #06060f;
+      --bg-primary: #0a0a1a;
+      --bg-card: rgba(20, 20, 45, 0.6);
+      --bg-card-hover: rgba(30, 30, 60, 0.7);
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-border-hover: rgba(100, 150, 255, 0.3);
+      --text-primary: #e8eaf0;
+      --text-secondary: #a0a5b8;
+      --text-muted: #6b7088;
+      --accent-cyan: #00d4ff;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --success: #10b981;
+      --error: #ef4444;
+      --glow-cyan: 0 0 30px rgba(0, 212, 255, 0.3);
+      --glow-purple: 0 0 30px rgba(139, 92, 246, 0.3);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --radius-full: 9999px;
+      --max-width: 1100px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--bg-deep);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 212, 255, 0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+    
+    .header { position: sticky; top: 0; z-index: 100; background: rgba(6, 6, 15, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 20px; flex-wrap: wrap; }
+    .brand { display: flex; flex-direction: column; gap: 4px; }
+    .brand-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-cyan); font-weight: 500; }
+    .brand-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 4vw, 36px); font-weight: 700; background: linear-gradient(135deg, var(--text-primary), var(--accent-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .brand-subtitle { font-size: 13px; color: var(--text-secondary); max-width: 500px; }
+    .nav-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav-pill { padding: 8px 16px; border-radius: var(--radius-full); font-size: 13px; color: var(--text-secondary); background: var(--glass); border: 1px solid var(--glass-border); transition: var(--transition); }
+    .nav-pill:hover { color: var(--text-primary); border-color: var(--glass-border-hover); background: var(--bg-card); }
+    
+    .study-nav { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100; display: flex; gap: 6px; padding: 10px 16px; background: rgba(10, 10, 26, 0.9); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: var(--radius-full); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); flex-wrap: wrap; justify-content: center; max-width: calc(100% - 40px); }
+    .study-nav-btn { padding: 10px 18px; border-radius: var(--radius-full); font-size: 12px; font-weight: 500; color: var(--text-secondary); background: var(--glass); border: 1px solid transparent; transition: var(--transition); white-space: nowrap; }
+    .study-nav-btn:hover { color: var(--text-primary); background: var(--bg-card-hover); border-color: var(--glass-border-hover); }
+    .study-nav-btn.active { color: var(--bg-deep); background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); border-color: transparent; box-shadow: var(--glow-cyan); }
+    .study-nav-btn.danger:hover { color: var(--error); border-color: rgba(239, 68, 68, 0.3); }
+    
+    .section { padding: 40px 0; }
+    .section-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .section-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(139, 92, 246, 0.2)); font-size: 24px; border: 1px solid var(--glass-border); }
+    .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(20px, 3vw, 28px); font-weight: 600; }
+    .section-subtitle { font-size: 14px; color: var(--text-muted); }
+    
+    .card { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); padding: 28px; backdrop-filter: blur(10px); transition: var(--transition); }
+    .card:hover { border-color: var(--glass-border-hover); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); }
+    
+    .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; padding: 48px 0; }
+    .hero-main { padding: 40px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(139, 92, 246, 0.05)), var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); position: relative; overflow: hidden; }
+    .hero-main::before { content: ''; position: absolute; top: -50%; right: -50%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%); pointer-events: none; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-full); font-size: 13px; color: var(--accent-cyan); background: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.2); margin-bottom: 20px; }
+    .hero-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+    .hero-text { font-size: 16px; color: var(--text-secondary); margin-bottom: 24px; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; transition: var(--transition); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); color: var(--bg-deep); box-shadow: var(--glow-cyan); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(0, 212, 255, 0.4); }
+    .btn-secondary { background: var(--glass); color: var(--text-primary); border: 1px solid var(--glass-border); }
+    .btn-secondary:hover { background: var(--bg-card); border-color: var(--glass-border-hover); }
+    .hero-side { display: flex; flex-direction: column; gap: 16px; }
+    .step-card { padding: 20px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); transition: var(--transition); }
+    .step-card:hover { border-color: var(--glass-border-hover); }
+    .step-card strong { color: var(--accent-cyan); }
+    
+    .mindmap { display: flex; flex-direction: column; align-items: center; gap: 32px; padding: 40px 20px; }
+    .mindmap-central { width: 160px; height: 160px; display: flex; align-items: center; justify-content: center; text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; background: linear-gradient(135deg, var(--accent-purple), var(--accent-blue)); border-radius: 50%; color: white; box-shadow: var(--glow-purple); transition: var(--transition); cursor: pointer; }
+    .mindmap-central:hover { transform: scale(1.05); box-shadow: 0 0 50px rgba(139, 92, 246, 0.5); }
+    .mindmap-branches { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 800px; }
+    .mindmap-node { padding: 12px 24px; border-radius: var(--radius-full); font-size: 14px; font-weight: 500; background: var(--bg-card); border: 1px solid var(--glass-border); color: var(--text-primary); cursor: pointer; transition: var(--transition); }
+    .mindmap-node:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); box-shadow: var(--glow-cyan); transform: translateY(-2px); }
+    
+    .timeline { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding: 30px 0; position: relative; overflow-x: auto; }
+    .timeline::before { content: ''; position: absolute; top: 35px; left: 60px; right: 60px; height: 2px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple), var(--accent-blue)); opacity: 0.3; }
+    .timeline-item { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 120px; cursor: pointer; transition: var(--transition); }
+    .timeline-item:hover { transform: translateY(-4px); }
+    .timeline-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--bg-card); border: 3px solid var(--accent-cyan); position: relative; z-index: 1; transition: var(--transition); }
+    .timeline-item:hover .timeline-dot, .timeline-item.active .timeline-dot { background: var(--accent-cyan); box-shadow: var(--glow-cyan); }
+    .timeline-content { text-align: center; }
+    .timeline-name { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+    .timeline-years { font-size: 12px; color: var(--text-muted); }
+    .timeline-label { font-size: 11px; color: var(--accent-purple); margin-top: 6px; }
+    
+    .author-section { margin-bottom: 32px; }
+    .author-header { display: flex; align-items: center; gap: 20px; padding: 24px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); margin-bottom: 16px; cursor: pointer; transition: var(--transition); }
+    .author-header:hover { border-color: var(--glass-border-hover); }
+    .author-icon { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-md); font-size: 28px; background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(139, 92, 246, 0.15)); border: 1px solid var(--glass-border); flex-shrink: 0; }
+    .author-info h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 3vw, 30px); font-weight: 600; margin-bottom: 4px; }
+    .author-info p { font-size: 14px; color: var(--text-muted); }
+    .author-body { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    
+    .content-card { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); overflow: hidden; }
+    .content-card-inner { padding: 20px; }
+    .content-card h3 { font-size: 13px; font-weight: 600; color: var(--accent-cyan); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+    .content-card p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+    
+    .accordion { margin-top: 8px; }
+    .accordion-item { border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 8px; overflow: hidden; background: var(--bg-card); }
+    .accordion-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; cursor: pointer; transition: var(--transition); }
+    .accordion-header:hover { background: var(--bg-card-hover); }
+    .accordion-header.active { border-bottom: 1px solid var(--glass-border); }
+    .accordion-header h4 { font-size: 14px; font-weight: 500; }
+    .accordion-toggle { font-size: 12px; color: var(--accent-cyan); }
+    .accordion-icon { transition: var(--transition); }
+    .accordion-header.active .accordion-icon { transform: rotate(180deg); }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .accordion-content.open { max-height: 2000px; }
+    .accordion-inner { padding: 20px; }
+    .accordion-inner p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+    .point-list { list-style: none; }
+    .point-list li { padding: 12px 0; border-bottom: 1px solid var(--glass-border); font-size: 14px; color: var(--text-secondary); }
+    .point-list li:last-child { border-bottom: none; }
+    .point-list strong { color: var(--accent-cyan); }
+    
+    .flashcard-grid { display: grid; gap: 12px; }
+    .flashcard { padding: 16px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); width: 100%; text-align: left; }
+    .flashcard:hover { background: var(--bg-card-hover); border-color: var(--accent-purple); }
+    .flashcard-meta { font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 8px; }
+    .flashcard-content { font-size: 14px; font-weight: 500; }
+    
+    .quiz-card { padding: 20px; }
+    .quiz-question { font-size: 15px; font-weight: 500; margin-bottom: 16px; }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-option { padding: 14px 16px; border-radius: var(--radius-md); font-size: 14px; text-align: left; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); transition: var(--transition); }
+    .quiz-option:hover { background: var(--bg-card-hover); border-color: var(--glass-border-hover); color: var(--text-primary); }
+    .quiz-option.selected { background: rgba(0, 212, 255, 0.15); border-color: var(--accent-cyan); color: var(--text-primary); }
+    .quiz-result { margin-top: 16px; padding: 16px; border-radius: var(--radius-md); font-size: 14px; display: none; }
+    .quiz-result.correct { display: block; background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); }
+    .quiz-result.incorrect { display: block; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--error); }
+    
+    .study-progress { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .study-progress-step { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--glass); border-radius: var(--radius-full); font-size: 11px; color: var(--text-muted); }
+    .study-progress-step.active { color: var(--accent-cyan); background: rgba(0, 212, 255, 0.1); }
+    .study-progress-step.completed { color: var(--success); background: rgba(16, 185, 129, 0.1); }
+    
+    .exam-list { display: flex; flex-direction: column; gap: 12px; }
+    .exam-list-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-md); cursor: pointer; transition: var(--transition); }
+    .exam-list-item:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+    .exam-list-item-info { display: flex; flex-direction: column; gap: 4px; }
+    .exam-list-item-question { font-weight: 500; font-size: 14px; }
+    .exam-list-item-author { font-size: 12px; color: var(--accent-purple); }
+    .exam-list-item-difficulty { padding: 4px 10px; border-radius: var(--radius-full); font-size: 11px; font-weight: 600; }
+    .exam-list-item-difficulty.easy { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+    .exam-list-item-difficulty.medium { background: rgba(0, 212, 255, 0.2); color: var(--accent-cyan); }
+    .exam-list-item-difficulty.hard { background: rgba(239, 68, 68, 0.2); color: var(--error); }
+    .exam-list-item-status { font-size: 20px; }
+    
+    .difficulty-filter { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .difficulty-btn { padding: 8px 16px; border-radius: var(--radius-full); font-size: 12px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); transition: var(--transition); }
+    .difficulty-btn:hover, .difficulty-btn.active { background: var(--bg-card-hover); border-color: var(--glass-border-hover); }
+    .difficulty-btn.active.easy { background: rgba(16, 185, 129, 0.2); border-color: var(--success); color: var(--success); }
+    .difficulty-btn.active.medium { background: rgba(0, 212, 255, 0.2); border-color: var(--accent-cyan); color: var(--accent-cyan); }
+    .difficulty-btn.active.hard { background: rgba(239, 68, 68, 0.2); border-color: var(--error); color: var(--error); }
+    
+    .review-badge { display: none; position: fixed; top: 90px; right: 20px; z-index: 50; padding: 10px 20px; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); color: var(--bg-deep); border-radius: var(--radius-full); font-size: 13px; font-weight: 600; box-shadow: var(--glow-cyan); }
+    .review-mode-active .review-badge { display: block; }
+    
+    .toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 14px 24px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-full); font-size: 14px; color: var(--text-primary); opacity: 0; visibility: hidden; transition: var(--transition); z-index: 150; backdrop-filter: blur(20px); }
+    .toast.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+    
+    .section-dots { position: fixed; right: 20px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 10px; z-index: 30; }
+    .section-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--glass-border); cursor: pointer; transition: var(--transition); }
+    .section-dot:hover, .section-dot.active { background: var(--accent-cyan); box-shadow: var(--glow-cyan); }
+    
+    .exam-modal { display: none; position: fixed; inset: 0; background: rgba(6, 6, 15, 0.95); z-index: 200; overflow-y: auto; backdrop-filter: blur(10px); }
+    .exam-modal.open { display: block; }
+    .exam-container { max-width: 700px; margin: 40px auto; padding: 40px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-xl); }
+    .exam-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+    .exam-progress { font-size: 14px; color: var(--text-muted); }
+    .exam-close { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); font-size: 20px; transition: var(--transition); }
+    .exam-close:hover { background: var(--bg-card-hover); }
+    .exam-question-num { font-family: 'Space Grotesk', sans-serif; font-size: 36px; font-weight: 700; color: var(--accent-cyan); margin-bottom: 8px; }
+    .exam-question-text { font-size: 18px; margin-bottom: 24px; }
+    .exam-options { display: flex; flex-direction: column; gap: 12px; }
+    .exam-option { padding: 16px 20px; border-radius: var(--radius-md); text-align: left; font-size: 15px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-secondary); transition: var(--transition); }
+    .exam-option:hover { background: var(--bg-card-hover); border-color: var(--glass-border-hover); }
+    .exam-option.selected { background: rgba(0, 212, 255, 0.15); border-color: var(--accent-cyan); }
+    .exam-option.correct { background: rgba(16, 185, 129, 0.15); border-color: var(--success); }
+    .exam-option.wrong { background: rgba(239, 68, 68, 0.15); border-color: var(--error); }
+    .exam-result { margin-top: 20px; padding: 20px; border-radius: var(--radius-md); display: none; }
+    .exam-result.show { display: block; }
+    .exam-result.correct { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: var(--success); }
+    .exam-result.incorrect { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); color: var(--error); }
+    .exam-actions { display: flex; gap: 12px; margin-top: 24px; }
+    .exam-btn { padding: 14px 28px; border-radius: var(--radius-md); font-size: 14px; font-weight: 600; transition: var(--transition); }
+    .exam-btn-primary { background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); color: var(--bg-deep); }
+    .exam-btn-secondary { background: var(--glass); color: var(--text-primary); border: 1px solid var(--glass-border); }
+    .exam-btn:hover { transform: translateY(-2px); }
+    .exam-results { text-align: center; }
+    .exam-score { font-family: 'Space Grotesk', sans-serif; font-size: 64px; font-weight: 700; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .exam-score-label { font-size: 16px; color: var(--text-muted); margin-bottom: 30px; }
+    .exam-review-list { text-align: left; max-height: 400px; overflow-y: auto; }
+    .exam-review-item { padding: 16px; background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 12px; }
+    .exam-review-question { font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+    .exam-review-answer { font-size: 13px; }
+    .exam-review-answer.correct { color: var(--success); }
+    .exam-review-answer.wrong { color: var(--error); }
+    
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .review-card { padding: 20px; background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); }
+    .review-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 8px; color: var(--accent-cyan); }
+    .review-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+    
+    .footer { padding: 40px 0; text-align: center; color: var(--text-muted); font-size: 14px; }
+    
+    .review-mode-active .accordion-hide { display: none; }
+    
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .author-body { grid-template-columns: 1fr; } .review-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .header-inner { flex-direction: column; align-items: flex-start; } .nav-pills { display: none; } .hero-main { padding: 28px; } .hero-actions { flex-direction: column; } .btn { width: 100%; justify-content: center; } .study-nav { bottom: 10px; padding: 8px 12px; gap: 4px; max-width: calc(100% - 20px); } .study-nav-btn { padding: 8px 12px; font-size: 11px; } .timeline { flex-direction: column; align-items: flex-start; gap: 20px; padding-left: 30px; } .timeline::before { width: 2px; height: calc(100% - 30px); top: 15px; left: 15px; right: auto; } .timeline-item { flex-direction: row; min-width: auto; } .timeline-content { text-align: left; } .section-dots { display: none; } .review-grid { grid-template-columns: 1fr; } .exam-container { margin: 20px; padding: 24px; } }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">Progresso restaurado</div>
+  <div class="review-badge">Modo Revisão Ativo</div>
+  <div class="section-dots">
+    <div class="section-dot" data-section="hero"></div>
+    <div class="section-dot" data-section="mindmap"></div>
+    <div class="section-dot" data-section="timeline"></div>
+    <div class="section-dot" data-section="comparativo"></div>
+    <div class="section-dot" data-section="durkheim"></div>
+    <div class="section-dot" data-section="levy-bruhl"></div>
+    <div class="section-dot" data-section="moscovici"></div>
+    <div class="section-dot" data-section="freud"></div>
+    <div class="section-dot" data-section="lebon"></div>
+    <div class="section-dot" data-section="contemporanea"></div>
+    <div class="section-dot" data-section="questoes-prova"></div>
+    <div class="section-dot" data-section="revisao"></div>
+  </div>
+
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-label">Estudos para Isa</span>
+        <h1 class="brand-title">Psicologia Social</h1>
+        <p class="brand-subtitle">Um guia interativo com resumos, flashcards, quizzes e questões de prova</p>
+      </div>
+      <nav class="nav-pills">
+        <a href="#comparativo" class="nav-pill">Comparativo</a>
+        <a href="#durkheim" class="nav-pill">Durkheim</a>
+        <a href="#levy-bruhl" class="nav-pill">Lévy-Bruhl</a>
+        <a href="#moscovici" class="nav-pill">Moscovici</a>
+        <a href="#freud" class="nav-pill">Freud</a>
+        <a href="#questoes-prova" class="nav-pill">Questões</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="study-nav">
+    <button class="study-nav-btn" onclick="scrollToSection('mindmap')">🧠 Resumo</button>
+    <button class="study-nav-btn" onclick="openFlashcardsMode()">🎴 Flashcards</button>
+    <button class="study-nav-btn" onclick="openQuizMode()">❓ Quiz</button>
+    <button class="study-nav-btn" onclick="scrollToSection('questoes-prova')">📋 Questões</button>
+    <button class="study-nav-btn" onclick="openExamMode()">📝 Prova Final</button>
+    <button class="study-nav-btn" onclick="scrollToSection('revisao')">✅ Revisão</button>
+    <button class="study-nav-btn danger" onclick="resetProgress()">🗑️ Resetar</button>
+  </nav>
+
+  <main class="container">
+    <section id="mindmap" class="section">
+      <div class="card mindmap">
+        <div class="section-header">
+          <div class="section-icon">🧠</div>
+          <div>
+            <h2 class="section-title">Mapa Mental Interativo</h2>
+            <p class="section-subtitle">Clique em um autor para ir direto para a seção</p>
+          </div>
+        </div>
+        <div class="mindmap-central" onclick="scrollToSection('durkheim')">Psicologia Social</div>
+        <div class="mindmap-branches">
+          <button class="mindmap-node" onclick="scrollToSection('durkheim')">Durkheim</button>
+          <button class="mindmap-node" onclick="scrollToSection('levy-bruhl')">Lévy-Bruhl</button>
+          <button class="mindmap-node" onclick="scrollToSection('moscovici')">Moscovici</button>
+          <button class="mindmap-node" onclick="scrollToSection('freud')">Freud</button>
+          <button class="mindmap-node" onclick="scrollToSection('lebon')">Le Bon</button>
+          <button class="mindmap-node" onclick="scrollToSection('contemporanea')">Contemporânea</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="section">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">📅</div>
+          <div>
+            <h2 class="section-title">Linha do Tempo dos Autores</h2>
+            <p class="section-subtitle">Visão cronológica das matrizes teóricas</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item" onclick="scrollToSection('durkheim')">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-name">Durkheim</div>
+              <div class="timeline-years">1858-1917</div>
+              <div class="timeline-label">Representações coletivas</div>
+            </div>
+          </div>
+          <div class="timeline-item" onclick="scrollToSection('levy-bruhl')">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-name">Lévy-Bruhl</div>
+              <div class="timeline-years">1857-1939</div>
+              <div class="timeline-label">Mentalidade coletiva</div>
+            </div>
+          </div>
+          <div class="timeline-item" onclick="scrollToSection('freud')">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-name">Freud</div>
+              <div class="timeline-years">1856-1939</div>
+              <div class="timeline-label">Massas e liderança</div>
+            </div>
+          </div>
+          <div class="timeline-item" onclick="scrollToSection('moscovici')">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-name">Moscovici</div>
+              <div class="timeline-years">1922-2014</div>
+              <div class="timeline-label">Representações sociais</div>
+            </div>
+          </div>
+          <div class="timeline-item" onclick="scrollToSection('contemporanea')">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="timeline-name">Contemporânea</div>
+              <div class="timeline-years">Século XX-XXI</div>
+              <div class="timeline-label">Abordagens atuais</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hero" class="hero">
+      <div class="hero-main">
+        <div class="hero-badge">✨ Guia de Estudos Completo</div>
+        <h1 class="hero-title">Estudar sem depender de slide largado.</h1>
+        <p class="hero-text">Baseado no conteúdo da aula sobre matrizes teóricas da Psicologia Social, com explicações claras, flashcards, quizzes e questões de prova.</p>
+        <div class="hero-actions">
+          <a href="#comparativo" class="btn btn-primary">Ver comparativo</a>
+          <a href="#questoes-prova" class="btn btn-secondary">Fazer questões</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="step-card"><b>1.</b> Leia a ideia central de cada autor no resumo.</div>
+        <div class="step-card"><b>2.</b> Use os flashcards para memorizar conceitos.</div>
+        <div class="step-card"><b>3.</b> Faça os quizzes para testar o entendimento.</div>
+        <div class="step-card"><b>4.</b> Pratique com as questões de prova.</div>
+      </div>
+    </section>
+
+    <section id="comparativo" class="section">
+      <div class="card">
+        <div class="section-header">
+          <div class="section-icon">🪞</div>
+          <div>
+            <h2 class="section-title">Comparativo Rápido</h2>
+            <p class="section-subtitle">Para não misturar autor com autor</p>
+          </div>
+        </div>
+        <div class="review-grid">
+          <div class="review-card"><h3>Durkheim</h3><p><strong>Foco:</strong> Sociedade molda o indivíduo<br><strong>Palavra:</strong> Representações coletivas</p></div>
+          <div class="review-card"><h3>Lévy-Bruhl</h3><p><strong>Foco:</strong> Herança cultural<br><strong>Palavra:</strong> Mentalidade coletiva</p></div>
+          <div class="review-card"><h3>Moscovici</h3><p><strong>Foco:</strong> Sujeito e sociedade<br><strong>Palavra:</strong> Representações sociais</p></div>
+          <div class="review-card"><h3>Freud</h3><p><strong>Foco:</strong> Vínculos e massa<br><strong>Palavra:</strong> Identificação com o líder</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="durkheim" class="section author-section">
+      <div class="author-header">
+        <div class="author-icon">🏛️</div>
+        <div class="author-info"><p>Representações coletivas</p><h2>Émile Durkheim</h2></div>
+      </div>
+      <div class="author-body">
+        <div class="content-card">
+          <div class="content-card-inner">
+            <h3>Ideia Central</h3>
+            <p>Durkheim puxa o foco para a sociedade. O pensamento humano não nasce no vazio. A vida coletiva cria formas sociais de pensar e agir.</p>
+          </div>
+          <div class="accordion accordion-hide">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Pontos Principais</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><ul class="point-list"><li>As <strong>representações coletivas</strong> surgem dos laços sociais entre os indivíduos.</li><li>Elas expressam conhecimento social produzido coletivamente.</li><li>Também funcionam como guia para ações sociais.</li><li>A sociedade influencia fortemente o indivíduo por meio da <strong>consciência coletiva</strong>.</li></ul></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Exemplo Prático</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>A ideia de que "quem não trabalha duro não merece nada" parece opinião pessoal, mas é uma crença coletiva criada e reforçada socialmente.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Leitura Crítica</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>Muita coisa que você chama de "minha visão" talvez seja só a visão do meio em que vive.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Flashcards (6)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="flashcard-grid">
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Representações coletivas" data-back="Ideias, valores e formas de pensar produzidos socialmente."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Representações coletivas</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Consciência coletiva" data-back="Conjunto de crenças e sentimentos partilhados por um grupo social."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Consciência coletiva</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Fato social" data-back="Modos de agir, pensar e sentir externos ao indivíduo, dotados de coerção."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Fato social</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Coercão social" data-back="Força que a sociedade exerce sobre o indivíduo para seguir normas."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Coercão social</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Solidariedade social" data-back="Vínculo que une os indivíduos em uma sociedade, podendo ser mecânica ou orgânica."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Solidariedade social</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Anomia" data-back="Estado de desregulação social onde normas perdem força e indivíduo fica perdido."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Anomia</div></button>
+                </div>
+              </div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Quiz (4 perguntas)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">Qual conceito aparece como central em Durkheim?</p>
+                  <div class="quiz-options" data-answer="0" data-explanation="Durkheim trabalha com a ideia de representações coletivas como formas sociais de pensamento.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Representações coletivas</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Inconsciente coletivo</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Condicionamento clássico</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Dissonância cognitiva</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">Para Durkheim, de onde vem o pensamento humano?</p>
+                  <div class="quiz-options" data-answer="2" data-explanation="Para Durkheim, o pensamento humano surge da vida coletiva e dos laços sociais.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Do indivíduo isolado</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Da biologia</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Da vida coletiva</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Da genética</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">O que é a consciência coletiva?</p>
+                  <div class="quiz-options" data-answer="1" data-explanation="A consciência coletiva é o conjunto de crenças e sentimentos partilhados por um grupo social.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Consciência individual</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Crenças e sentimentos partilhados</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Inconsciente pessoal</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Pensamento racional</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card">
+                  <p class="quiz-question">As representações coletivas funcionam como:</p>
+                  <div class="quiz-options" data-answer="3" data-explanation="As representações coletivas funcionam como guia para as ações sociais.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Apenas decoration</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Problemas sociais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Teorias pessoais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Guia para ações sociais</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="levy-bruhl" class="section author-section">
+      <div class="author-header">
+        <div class="author-icon">📚</div>
+        <div class="author-info"><p>Mentalidade coletiva e herança social</p><h2>Lucien Lévy-Bruhl</h2></div>
+      </div>
+      <div class="author-body">
+        <div class="content-card">
+          <div class="content-card-inner">
+            <h3>Ideia Central</h3>
+            <p>Lévy-Bruhl reforça que o pensamento social é transmitido, repetido e incorporado como herança simbólica.</p>
+          </div>
+          <div class="accordion accordion-hide">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Pontos Principais</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><ul class="point-list"><li>Investigou as leis de funcionamento das representações coletivas.</li><li>As representações são herdadas socialmente e moldam hábitos, virtudes e crenças.</li><li>O slide destaca memória, abstração, generalização e classificação.</li></ul></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Exemplo Prático</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>Crenças familiares como "homem de verdade não demonstra fraqueza" atravessam gerações como se fossem naturais.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Leitura Crítica</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>Heranças culturais entram na cabeça antes de existir maturidade para questioná-las.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Flashcards (5)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="flashcard-grid">
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Herança social" data-back="Aquilo que o grupo transmite ao indivíduo em forma de crenças, hábitos e valores."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Herança social</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Processamento cognitivo" data-back="No slide: memória, abstração, generalização e classificação."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Processamento cognitivo</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Mentalidade coletiva" data-back="Conjunto de representações partilhadas que caracterizam um grupo social."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Mentalidade coletiva</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Representações coletivas (Lévy-Bruhl)" data-back="Heranças simbólicas transmitidas socialmente que moldam hábitos e crenças."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Representações coletivas</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Transmissão cultural" data-back="Processo pelo qual crenças e valores são passados de geração em geração."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Transmissão cultural</div></button>
+                </div>
+              </div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Quiz (4 perguntas)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">As representações coletivas em Lévy-Bruhl...</p>
+                  <div class="quiz-options" data-answer="1" data-explanation="No material, as representações coletivas aparecem como heranças sociais.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">São apenas ideias individuais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">São heranças sociais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Desaparecem quando cresce</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Valem apenas para antigas</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">O que é a herança social segundo Lévy-Bruhl?</p>
+                  <div class="quiz-options" data-answer="2" data-explanation="Herança social é o que o grupo transmite ao indivíduo em forma de crenças, hábitos e valores.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Genes biológicos</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Riqueza material</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Crenças, hábitos e valores</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)"> only memory</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">Como as crenças atravessam gerações segundo Lévy-Bruhl?</p>
+                  <div class="quiz-options" data-answer="0" data-explanation="As crenças atravessam gerações como se fossem naturais, sendo incorporadas antes de questionadas.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Como se fossem naturais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Por escolha racional</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Apenas na escola</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Por acidente</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card">
+                  <p class="quiz-question">Quais são os processos cognitivos citados?</p>
+                  <div class="quiz-options" data-answer="3" data-explanation="Os processos são: memória, abstração, generalização e classificação.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Imaginação e criação</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Raciocínio lógico</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Pensamento divergente</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Memória, abstração, generalização e classificação</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="moscovici" class="section author-section">
+      <div class="author-header">
+        <div class="author-icon">💬</div>
+        <div class="author-info"><p>Teoria das Representações Sociais</p><h2>Serge Moscovici</h2></div>
+      </div>
+      <div class="author-body">
+        <div class="content-card">
+          <div class="content-card-inner">
+            <h3>Ideia Central</h3>
+            <p>Moscovici aproxima a Psicologia Social da vida real. O sujeito também produz sentido junto com o coletivo.</p>
+          </div>
+          <div class="accordion accordion-hide">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Pontos Principais</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><ul class="point-list"><li>A representação social ajuda o indivíduo a entender o mundo e a se comunicar.</li><li>A teoria busca compreender a construção do conhecimento de forma individual e coletiva.</li><li>Dois mecanismos importantes: <strong>objetivação</strong> e <strong>ancoragem</strong>.</li></ul></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Exemplo Prático</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>A ideia de que terapia é "coisa de gente fraca" são representações sociais circulando.</p></div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Leitura Crítica</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner"><p>Representações sociais não são verdades absolutas. São maneiras compartilhadas de explicar o mundo.</p></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="content-card">
+          <div class="accordion">
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Flashcards (6)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="flashcard-grid">
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Objetivação" data-back="Transformar algo abstrato em algo concreto e imaginável."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Objetivação</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Ancoragem" data-back="Ligar uma ideia nova a categorias e conhecimentos já conhecidos."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Ancoragem</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Representação social" data-back="Sistema de valores, ideias e práticas que permite a comunicação entre indivíduos."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Representação social</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Senso comum" data-back="Conhecimento cotidiano compartilhado por um grupo social."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Senso comum</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Construção do conhecimento" data-back="Processo pelo qual sujeito e sociedade produzem sentido juntos."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Construção do conhecimento</div></button>
+                  <button class="flashcard" onclick="flipCard(this)" data-front="Comunicação social" data-back="Processo de troca de significados entre indivíduos de um grupo."><div class="flashcard-meta">Pergunta</div><div class="flashcard-content">Comunicação social</div></button>
+                </div>
+              </div></div>
+            </div>
+            <div class="accordion-item">
+              <div class="accordion-header" onclick="toggleAccordion(this)">
+                <h4>Quiz (4 perguntas)</h4>
+                <span class="accordion-toggle"><span class="accordion-icon">▼</span></span>
+              </div>
+              <div class="accordion-content"><div class="accordion-inner">
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">O foco de Moscovici está em...</p>
+                  <div class="quiz-options" data-answer="2" data-explanation="Moscovici quer entender como o conhecimento é construído na interação.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Negar senso comum</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Comportamentos biológicos</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Sujeito e sociedade constroem</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Estudar traumas</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">O que é objetivação?</p>
+                  <div class="quiz-options" data-answer="1" data-explanation="Objetivação é transformar algo abstrato em algo concreto e imaginável.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Esconder ideias</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Transformar o abstrato em concreto</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Only classify</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Destruir conceitos</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card" style="margin-bottom: 20px;">
+                  <p class="quiz-question">O que é ancoragem?</p>
+                  <div class="quiz-options" data-answer="0" data-explanation="Ancoragem é ligar uma ideia nova a categorias e conhecimentos já conhecidos.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Ligar ideia nova ao conhecido</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Ignorar novas ideias</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Criar.confusão</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Only forget</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+                <div class="quiz-card">
+                  <p class="quiz-question">As representações sociais são:</p>
+                  <div class="quiz-options" data-answer="3" data-explanation="Representações sociais são maneiras compartilhadas de explicar o mundo, não verdades absolutas.">
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Verdades absolutas</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Apenas ciência</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Opiniões pessoais</button>
+                    <button class="quiz-option" onclick="selectQuizOption(this)">Maneiras compartilhadas de explicar</button>
+                  </div>
+                  <div class="quiz-result"></div>
+                </div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="freud" class="section author-section">
+      <div class="author-header">
+        <div class="author-icon">👥</div>
+        <div class="author-info"><p>Psicologia das massas e análise do eu</p><h2>Sigmund Freud</h2
